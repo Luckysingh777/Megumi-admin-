@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUSIGURO X MEGUMI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary-white: #FFFFFF;
+            --light-purple: #F3EEFF; /* Slightly lighter for background */
+            --medium-purple: #8B5CF6; /* Brighter purple */
+            --dark-purple: #6D28D9; /* Deeper purple */
+            --text-dark: #333333;
+            --text-light: #F0F0F0;
+            --border-light: #D1D5DB;
+            --box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08); /* More prominent shadow */
+            --transition-speed: 0.3s;
+        }
+
+        /* Body styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-purple);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        /* Admin panel container styling */
+        .admin-panel-container {
+            background-color: var(--primary-white);
+            border-radius: 18px; /* Slightly more rounded */
+            box-shadow: var(--box-shadow);
+            padding: 35px; /* Increased padding */
+            width: 100%;
+            max-width: 950px; /* Slightly wider */
+            display: flex;
+            flex-direction: column;
+            gap: 30px; /* Increased gap */
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* Fade-in animation for the admin panel */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Main heading styling */
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.8rem; /* Larger heading */
+            color: var(--dark-purple);
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.07);
+        }
+
+        /* Section title styling */
+        .section-title {
+            font-size: 1.6rem; /* Slightly larger */
+            font-weight: 700; /* Bolder */
+            color: var(--dark-purple);
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--light-purple); /* Thicker border */
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Input group styling */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px; /* Increased gap */
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem; /* Slightly larger font */
+        }
+
+        /* Input field styling */
+        .input-field {
+            width: 100%;
+            padding: 14px 18px; /* More padding */
+            border: 1px solid var(--border-light);
+            border-radius: 10px; /* More rounded */
+            font-size: 1.05rem; /* Slightly larger font */
+            transition: all var(--transition-speed) ease;
+            box-sizing: border-box;
+            background-color: #F9FAFB;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--medium-purple);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25); /* Stronger focus shadow */
+            background-color: var(--primary-white);
+        }
+
+        /* Flex row for inputs */
+        .flex-row-inputs {
+            display: flex;
+            gap: 20px; /* Increased gap */
+            align-items: flex-end;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+
+        .flex-row-inputs > div {
+            flex: 1;
+            min-width: 250px; /* Ensure inputs don't become too narrow */
+        }
+
+        /* Validity input wrapper */
+        .validity-input-wrapper {
+            display: flex;
+            gap: 12px; /* Increased gap */
+            align-items: center;
+        }
+
+        /* Validity unit toggle button */
+        .validity-unit-toggle-btn {
+            background-color: var(--medium-purple);
+            color: var(--primary-white);
+            padding: 12px 18px; /* More padding */
+            border-radius: 10px; /* More rounded */
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .validity-unit-toggle-btn:hover {
+            background-color: var(--dark-purple);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Validity unit options dropdown */
+        .validity-unit-options {
+            position: absolute;
+            background-color: var(--primary-white);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            z-index: 10;
+            margin-top: 10px;
+            overflow: hidden;
+            width: max-content; /* Adjust width to content */
+        }
+
+        .validity-unit-options button {
+            display: block;
+            width: 100%;
+            padding: 12px 20px; /* More padding */
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: background-color 0.2s ease;
+        }
+
+        .validity-unit-options button:hover {
+            background-color: var(--light-purple);
+            color: var(--dark-purple);
+        }
+
+        /* General button styling */
+        .btn {
+            background-color: var(--dark-purple);
+            color: var(--primary-white);
+            padding: 14px 28px; /* More padding */
+            border-radius: 10px; /* More rounded */
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px; /* Increased gap */
+            font-size: 1.05rem;
+            border: none;
+            box-shadow: 0 5px 15px rgba(109, 40, 217, 0.25);
+        }
+
+        .btn:hover {
+            background-color: #5B21B6; /* Darker purple on hover */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(109, 40, 217, 0.35);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(109, 40, 217, 0.2);
+        }
+
+        .btn.btn-red {
+            background-color: #EF4444; /* Red for delete all */
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.25);
+        }
+        .btn.btn-red:hover {
+            background-color: #DC2626;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+        }
+
+        /* Keys display section styling */
+        .keys-display-section {
+            background-color: #FDFBFF;
+            border: 1px solid var(--light-purple);
+            border-radius: 12px; /* More rounded */
+            padding: 25px; /* Increased padding */
+            box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.03);
+            min-height: 250px;
+        }
+
+        /* Individual key item styling */
+        .key-item {
+            background-color: var(--primary-white);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 20px; /* Increased padding */
+            margin-bottom: 20px; /* Increased margin */
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .key-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .key-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px; /* Thicker accent bar */
+            height: 100%;
+            background-color: var(--medium-purple);
+            transition: width var(--transition-speed) ease;
+        }
+
+        .key-item:hover::before {
+            width: 10px; /* Wider on hover */
+        }
+
+        .key-item-details {
+            padding-left: 15px; /* More padding for details */
+        }
+
+        .key-item p {
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Increased gap */
+            margin-bottom: 6px;
+        }
+
+        .key-item p:last-child {
+            margin-bottom: 0;
+        }
+
+        .key-item p strong {
+            color: var(--dark-purple);
+            font-weight: 600;
+            min-width: 100px;
+        }
+
+        .key-name-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--medium-purple);
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: color 0.2s ease;
+        }
+        .copy-btn:hover {
+            color: var(--dark-purple);
+            transform: scale(1.1);
+        }
+
+        /* Key actions buttons container */
+        .key-actions {
+            display: flex;
+            gap: 12px; /* Increased gap */
+            margin-top: 15px;
+            flex-wrap: wrap;
+            padding-left: 15px;
+        }
+
+        /* Individual key action button styling */
+        .key-action-btn {
+            padding: 10px 16px; /* More padding */
+            border-radius: 8px; /* More rounded */
+            font-size: 0.9rem; /* Slightly larger */
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .key-action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .key-action-btn.edit {
+            background-color: #3B82F6; /* Blue */
+            color: white;
+        }
+        .key-action-btn.edit:hover { background-color: #2563EB; }
+
+        .key-action-btn.revoke {
+            background-color: #EF4444; /* Red */
+            color: white;
+        }
+        .key-action-btn.revoke:hover { background-color: #DC2626; }
+
+        .key-action-btn.activate {
+            background-color: #10B981; /* Green for activate */
+            color: white;
+        }
+        .key-action-btn.activate:hover { background-color: #059669; }
+
+        .key-action-btn.delete {
+            background-color: #9CA3AF; /* Gray */
+            color: white;
+        }
+        .key-action-btn.delete:hover { background-color: #6B7280; }
+
+        /* Message when no keys are generated */
+        .no-keys-message {
+            text-align: center;
+            color: var(--text-dark);
+            opacity: 0.7;
+            padding: 60px; /* More padding */
+            font-style: italic;
+            font-size: 1.2rem; /* Larger font */
+        }
+
+        /* Modal styling for custom alerts/confirmations and input */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Slightly darker overlay */
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal.flex {
+            display: flex;
+            opacity: 1;
+        }
+        .modal > div {
+            background-color: var(--primary-white);
+            padding: 2.5rem; /* More padding */
+            border-radius: 1.2rem; /* More rounded */
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); /* Stronger shadow */
+            max-width: 450px; /* Slightly wider */
+            width: 90%;
+            color: var(--text-dark);
+            text-align: center;
+            animation: modalPopIn 0.3s ease-out forwards;
+        }
+
+        @keyframes modalPopIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem; /* Larger modal title */
+            color: var(--dark-purple);
+            margin-bottom: 1.5rem;
+        }
+        .modal p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-buttons .btn-modal {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            font-size: 1rem;
+            border: none;
+            margin: 0 8px;
+        }
+
+        .modal-buttons .btn-cancel {
+            background-color: #D1D5DB;
+            color: var(--text-dark);
+        }
+        .modal-buttons .btn-cancel:hover {
+            background-color: #9CA3AF;
+            color: white;
+        }
+
+        .modal-buttons .btn-confirm {
+            background-color: var(--medium-purple);
+            color: var(--primary-white);
+        }
+        .modal-buttons .btn-confirm:hover {
+            background-color: var(--dark-purple);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-panel-container">
+        <h1>MEGUMI ADMIN PANEL</h1>
+
+        <div class="input-section">
+            <h2 class="section-title"><i class="fas fa-key"></i> Key Management</h2>
+
+            <div class="input-group">
+                <label for="keyContent">Enter Key Name:</label>
+                <input type="text" id="keyContent" class="input-field" placeholder="e.g., PREMIUM-ACCESS-XYZ">
+            </div>
+
+            <div class="flex-row-inputs">
+                <div class="input-group" style="position: relative;">
+                    <label for="keyValidityAmount">Enter Key Validity:</label>
+                    <div class="validity-input-wrapper">
+                        <input type="number" id="keyValidityAmount" class="input-field" value="1" min="1" placeholder="e.g., 30">
+                        <button id="validityUnitToggle" class="validity-unit-toggle-btn">Days <i class="fas fa-caret-down ml-2"></i></button>
+                    </div>
+                    <div id="validityUnitOptions" class="validity-unit-options hidden">
+                        <button data-unit="minutes">Minutes</button>
+                        <button data-unit="hours">Hours</button>
+                        <button data-unit="days">Days</button>
+                        <button data-unit="months">Months</button>
+                        <button data-unit="never">Never</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-row-inputs">
+                <button class="btn" onclick="generateKey()"><i class="fas fa-cogs"></i> Generate Key</button>
+                <button class="btn btn-red" onclick="deleteAllKeys()"><i class="fas fa-trash-alt"></i> Delete All Keys</button>
+            </div>
+        </div>
+
+        <div class="keys-display-section">
+            <h2 class="section-title"><i class="fas fa-list-alt"></i> Generated Keys</h2>
+
+            <div class="input-group">
+                <label for="keySearch">Search Keys:</label>
+                <input type="text" id="keySearch" class="input-field" placeholder="Search by key name or device ID..." onkeyup="filterKeys()">
+            </div>
+
+            <div id="keysList" class="space-y-4">
+                <p id="noKeysMessage" class="no-keys-message">No keys generated yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modals (replaces alert and confirm) -->
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div>
+            <h3 id="modalMessage">Confirm Action</h3>
+            <div class="flex justify-center gap-4 modal-buttons">
+                <button id="cancelModalBtn" class="btn-modal btn-cancel">Cancel</button>
+                <button id="confirmModalBtn" class="btn-modal btn-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input Modal -->
+    <div id="inputModal" class="modal">
+        <div>
+            <h3 id="inputModalMessage">Enter Value</h3>
+            <input type="text" id="modalInput" class="input-field mb-4 w-full" placeholder="Enter value">
+            <div class="flex justify-center gap-4 modal-buttons">
+                <button id="inputCancelBtn" class="btn-modal btn-cancel">Cancel</button>
+                <button id="inputConfirmBtn" class="btn-modal btn-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase and application logic -->
+    <script type="module">
+        // Import Firebase SDKs
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getDatabase, ref, push, set, update, remove, onValue, serverTimestamp, query, orderByChild, equalTo, get } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+        // Your Firebase configuration
+        const firebaseConfig = {
+          apiKey: "AIzaSyAvkd5wRPPKLTTr5HUBhvQs5tpb29kQFKk",
+          authDomain: "megumi-596bd.firebaseapp.com",
+          projectId: "megumi-596bd",
+          storageBucket: "megumi-596bd.firebasestorage.app",
+          messagingSenderId: "298904516151",
+          appId: "1:298904516151:web:6d8881e235668c29a731b2",
+          measurementId: "G-HQKLQ4B8DY",
+          databaseURL: "https://megumi-596bd-default-rtdb.firebaseio.com"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const keysRef = ref(db, 'licenseKeys');
+
+        let currentValidityUnit = 'days';
+        let allKeysData = {}; // Store all keys for filtering
+
+        // Global modal elements for custom alerts/confirmations
+        const confirmModal = document.getElementById('confirmModal');
+        const modalMessage = document.getElementById('modalMessage');
+        const cancelModalBtn = document.getElementById('cancelModalBtn');
+        const confirmModalBtn = document.getElementById('confirmModalBtn');
+
+        // Global input modal elements
+        const inputModal = document.getElementById('inputModal');
+        const inputModalMessage = document.getElementById('inputModalMessage');
+        const modalInput = document.getElementById('modalInput');
+        const inputCancelBtn = document.getElementById('inputCancelBtn');
+        const inputConfirmBtn = document.getElementById('inputConfirmBtn');
+
+        /**
+         * Shows a custom modal for alerts or confirmations.
+         * @param {string} message - The message to display.
+         * @param {boolean} isConfirm - True if it's a confirmation, false for an alert.
+         * @returns {Promise<boolean>} Resolves with true if confirmed, false if cancelled/alert.
+         */
+        function showCustomModal(message, isConfirm = false) {
+            return new Promise(resolve => {
+                modalMessage.textContent = message;
+                confirmModal.classList.remove('hidden');
+                confirmModal.classList.add('flex');
+
+                if (isConfirm) {
+                    cancelModalBtn.style.display = 'inline-block';
+                    confirmModalBtn.textContent = 'Confirm';
+                    confirmModalBtn.onclick = () => {
+                        confirmModal.classList.remove('flex');
+                        confirmModal.classList.add('hidden');
+                        resolve(true);
+                    };
+                    cancelModalBtn.onclick = () => {
+                        confirmModal.classList.remove('flex');
+                        confirmModal.classList.add('hidden');
+                        resolve(false);
+                    };
+                } else {
+                    cancelModalBtn.style.display = 'none';
+                    confirmModalBtn.textContent = 'OK';
+                    confirmModalBtn.onclick = () => {
+                        confirmModal.classList.remove('flex');
+                        confirmModal.classList.add('hidden');
+                        resolve(true);
+                    };
+                }
+            });
+        }
+
+        /**
+         * Shows a custom modal to get input from the user.
+         * @param {string} message - The message to display.
+         * @param {string} inputType - The type of input (e.g., 'text', 'number').
+         * @param {string} placeholder - The placeholder text for the input field.
+         * @param {string} initialValue - Initial value for the input field.
+         * @returns {Promise<string|null>} Resolves with the input value, or null if cancelled.
+         */
+        function showInputModal(message, inputType = 'text', placeholder = '', initialValue = '') {
+            return new Promise(resolve => {
+                inputModalMessage.textContent = message;
+                modalInput.type = inputType;
+                modalInput.placeholder = placeholder;
+                modalInput.value = initialValue;
+                inputModal.classList.remove('hidden');
+                inputModal.classList.add('flex');
+
+                inputConfirmBtn.onclick = () => {
+                    inputModal.classList.remove('flex');
+                    inputModal.classList.add('hidden');
+                    resolve(modalInput.value);
+                };
+                inputCancelBtn.onclick = () => {
+                    inputModal.classList.remove('flex');
+                    inputModal.classList.add('hidden');
+                    resolve(null);
+                };
+            });
+        }
+
+        /**
+         * Formats a Firebase timestamp into a human-readable string.
+         * @param {number|string} timestamp - The timestamp (number of milliseconds) or 'never'.
+         * @returns {string} Formatted date string or 'Never'/'N/A'.
+         */
+        function formatFirebaseTimestamp(timestamp) {
+            if (timestamp === 'never') return 'Never';
+            if (!timestamp) return 'N/A';
+            if (typeof timestamp === 'object' && timestamp.hasOwnProperty('.sv') && timestamp['.sv'] === 'timestamp') {
+                return 'Pending...';
+            }
+            const date = new Date(timestamp);
+            return date.toLocaleString('en-IN', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        /**
+         * Renders the list of license keys in the UI.
+         * @param {Object} keysData - An object containing key IDs as keys and key data as values.
+         * @param {string} filterText - Optional text to filter keys by.
+         */
+        function renderKeys(keysData, filterText = '') {
+            const keysList = document.getElementById('keysList');
+            const noKeysMessage = document.getElementById('noKeysMessage');
+            
+            keysList.innerHTML = ''; // Clear the list first
+
+            if (!keysData || Object.keys(keysData).length === 0) {
+                noKeysMessage.textContent = "No keys generated yet.";
+                noKeysMessage.classList.remove('hidden');
+                return;
+            } else {
+                noKeysMessage.classList.add('hidden');
+            }
+
+            const sortedKeys = Object.entries(keysData).map(([id, data]) => ({ id, ...data }))
+                               .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            const filteredKeys = sortedKeys.filter(keyData => {
+                if (!filterText) return true;
+                const lowerCaseFilter = filterText.toLowerCase();
+                return (keyData.key && keyData.key.toLowerCase().includes(lowerCaseFilter)) ||
+                       (keyData.deviceId && keyData.deviceId.toLowerCase().includes(lowerCaseFilter));
+            });
+
+            if (filteredKeys.length === 0) {
+                noKeysMessage.textContent = "No keys found matching your search.";
+                noKeysMessage.classList.remove('hidden');
+                return;
+            } else {
+                noKeysMessage.classList.add('hidden');
+            }
+
+            filteredKeys.forEach(keyData => {
+                const isNeverExpires = keyData.expiresAt === 'never';
+                const hasExpired = !isNeverExpires && keyData.expiresAt && (new Date(keyData.expiresAt) <= new Date());
+                const isActive = keyData.isActive !== false && !hasExpired;
+                
+                const statusText = isActive ? 'Active' : (hasExpired ? 'Expired' : 'Inactive/Revoked');
+                const statusColor = isActive ? 'text-green-600' : (hasExpired ? 'text-orange-500' : 'text-red-500');
+                
+                const inactiveStyle = !isActive ? 'opacity:0.7; border:1px dashed #EF4444; background-color:#FFF8F8;' : '';
+
+                let actionsHtml = '';
+                if (isActive) {
+                    actionsHtml = `
+                        <button class="key-action-btn edit" onclick="editKeyValidity('${keyData.id}', '${keyData.key}')"><i class="fas fa-edit"></i> Edit Validity</button>
+                        <button class="key-action-btn revoke" onclick="revokeKey('${keyData.id}', '${keyData.key}')"><i class="fas fa-ban"></i> Revoke Key</button>
+                    `;
+                } else {
+                    actionsHtml = `
+                        <button class="key-action-btn activate" onclick="activateKey('${keyData.id}', '${keyData.key}')"><i class="fas fa-check-circle"></i> Activate Key</button>
+                    `;
+                }
+                actionsHtml += `<button class="key-action-btn delete" onclick="deleteKey('${keyData.id}', '${keyData.key}')"><i class="fas fa-trash-alt"></i> Delete Key</button>`;
+
+
+                const keyItem = document.createElement('div');
+                keyItem.className = 'key-item';
+                keyItem.style = inactiveStyle;
+                keyItem.setAttribute('data-key-id', keyData.id);
+
+                keyItem.innerHTML = `
+                    <div class="key-item-details">
+                        <p><i class="fas fa-fingerprint text-medium-purple"></i> <strong>Key Name:</strong> <span class="key-name-display">${keyData.key} <button class="copy-btn" onclick="copyToClipboard(event, '${keyData.key}')"><i class="fas fa-copy"></i></button></span></p>
+                        <p><i class="fas fa-info-circle ${statusColor}"></i> <strong>Status:</strong> ${statusText}</p>
+                        <p><i class="fas fa-laptop-code text-medium-purple"></i> <strong>Device ID:</strong> ${keyData.deviceId || 'N/A'}</p>
+                        <p><i class="fas fa-clock text-medium-purple"></i> <strong>Generated:</strong> ${formatFirebaseTimestamp(keyData.createdAt)}</p>
+                        <p><i class="fas fa-hourglass-end text-medium-purple"></i> <strong>Expires:</strong> <span class="key-expiry-display">${formatFirebaseTimestamp(keyData.expiresAt)}</span></p>
+                    </div>
+                    <div class="key-actions">
+                        ${actionsHtml}
+                    </div>
+                `;
+                keysList.appendChild(keyItem);
+            });
+        }
+
+        // Real-time listener for license keys
+        onValue(keysRef, (snapshot) => {
+            allKeysData = snapshot.val(); // Store all data
+            filterKeys(); // Render with current filter
+        }, (error) => {
+            console.error("Error fetching keys in onValue listener:", error);
+            showCustomModal("Failed to load keys from database: " + error.message);
+        });
+
+        /**
+         * Filters the displayed keys based on the search input.
+         */
+        window.filterKeys = function() {
+            const filterText = document.getElementById('keySearch').value.trim();
+            renderKeys(allKeysData, filterText);
+        }
+
+        /**
+         * Copies text to clipboard.
+         * @param {Event} event - The click event.
+         * @param {string} text - The text to copy.
+         */
+        window.copyToClipboard = async function(event, text) {
+            event.stopPropagation(); // Prevent triggering other click events on the key-item
+            try {
+                await navigator.clipboard.writeText(text);
+                showCustomModal('Key copied to clipboard!');
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+                showCustomModal('Failed to copy key. Please copy manually.');
+            }
+        };
+
+        /**
+         * Generates a new license key and adds it to the database.
+         */
+        window.generateKey = async function() {
+            const confirmed = await showCustomModal('Are you sure you want to generate this key?', true);
+            if (!confirmed) return;
+
+            const keyContent = document.getElementById('keyContent').value.trim();
+            const validityAmount = parseInt(document.getElementById('keyValidityAmount').value);
+
+            if (!keyContent) {
+                showCustomModal('Please enter a key name.');
+                return;
+            }
+            if (currentValidityUnit !== 'never' && (isNaN(validityAmount) || validityAmount <= 0)) {
+                showCustomModal('Please enter a positive validity amount for the selected unit, or choose "Never".');
+                return;
+            }
+
+            let expiresAtTimestamp;
+            if (currentValidityUnit === 'never') {
+                expiresAtTimestamp = 'never';
+            } else {
+                const now = new Date();
+                let expiryTime = new Date(now);
+
+                switch (currentValidityUnit) {
+                    case 'minutes': expiryTime.setMinutes(expiryTime.getMinutes() + validityAmount); break;
+                    case 'hours': expiryTime.setHours(expiryTime.getHours() + validityAmount); break;
+                    case 'days': expiryTime.setDate(expiryTime.getDate() + validityAmount); break;
+                    case 'months': expiryTime.setMonth(expiryTime.getMonth() + validityAmount); break;
+                }
+                expiresAtTimestamp = expiryTime.getTime();
+            }
+
+            try {
+                const existingKeyQuery = query(keysRef, orderByChild('key'), equalTo(keyContent));
+                const existingKeySnapshot = await get(existingKeyQuery);
+                if (existingKeySnapshot.exists()) {
+                    showCustomModal(`Key "${keyContent}" already exists! Please use a unique key name.`);
+                    return;
+                }
+
+                await push(keysRef, {
+                    key: keyContent,
+                    createdAt: serverTimestamp(),
+                    expiresAt: expiresAtTimestamp,
+                    isActive: true,
+                    deviceId: null
+                });
+                showCustomModal('Key generated and added to database!');
+                document.getElementById('keyContent').value = '';
+                document.getElementById('keyValidityAmount').value = '1';
+                document.getElementById('validityUnitToggle').innerHTML = `Days <i class="fas fa-caret-down ml-2"></i>`;
+                currentValidityUnit = 'days';
+            } catch (error) {
+                console.error("Error generating key:", error);
+                showCustomModal("Failed to generate key: " + error.message);
+            }
+        };
+
+        /**
+         * Edits the validity period of an existing key.
+         * @param {string} keyId - The ID of the key to edit.
+         * @param {string} keyName - The name of the key (for display in prompts).
+         */
+        window.editKeyValidity = async function(keyId, keyName) {
+            const keyData = allKeysData[keyId];
+            if (!keyData) {
+                showCustomModal('Key data not found for editing.');
+                return;
+            }
+            
+            const newValidityAmountStr = await showInputModal(`Enter NEW validity amount for key "${keyName}" (e.g., 7):`, 'number', 'e.g., 7');
+            if (newValidityAmountStr === null || newValidityAmountStr.trim() === '') {
+                showCustomModal('Operation cancelled or invalid input.');
+                return;
+            }
+            const newValidityAmount = parseInt(newValidityAmountStr);
+
+            const newValidityUnitStr = await showInputModal(`Enter NEW validity unit (minutes, hours, days, months, never) for key "${keyName}":`, 'text', 'minutes, hours, days, months, never');
+            if (newValidityUnitStr === null || newValidityUnitStr.trim() === '') {
+                showCustomModal('Operation cancelled or invalid input.');
+                return;
+            }
+            const newValidityUnit = newValidityUnitStr.toLowerCase();
+            const validUnits = ['minutes', 'hours', 'days', 'months', 'never'];
+            if (!validUnits.includes(newValidityUnit)) {
+                showCustomModal('Invalid validity unit. Please choose from: minutes, hours, days, months, never.');
+                return;
+            }
+
+            if (newValidityUnit !== 'never' && (isNaN(newValidityAmount) || newValidityAmount <= 0)) {
+                showCustomModal('Invalid validity amount. Please enter a positive number, or choose "never".');
+                return;
+            }
+
+            let newExpiresAtTimestamp;
+            if (newValidityUnit === 'never') {
+                newExpiresAtTimestamp = 'never';
+            } else {
+                const now = new Date();
+                let expiryTime = new Date(now);
+
+                switch (newValidityUnit) {
+                    case 'minutes': expiryTime.setMinutes(expiryTime.getMinutes() + newValidityAmount); break;
+                    case 'hours': expiryTime.setHours(expiryTime.getHours() + newValidityAmount); break;
+                    case 'days': expiryTime.setDate(expiryTime.getDate() + newValidityAmount); break;
+                    case 'months': expiryTime.setMonth(expiryTime.getMonth() + newValidityAmount); break;
+                }
+                newExpiresAtTimestamp = expiryTime.getTime();
+            }
+
+            try {
+                const confirmed = await showCustomModal(`Confirm updating validity for key "${keyName}" to ${newValidityAmount} ${newValidityUnit}?`, true);
+                if (!confirmed) return;
+
+                await update(ref(db, `licenseKeys/${keyId}`), { expiresAt: newExpiresAtTimestamp, isActive: true });
+                showCustomModal(`Validity updated for key "${keyName}"!`);
+            } catch (error) {
+                console.error("Error updating key validity:", error);
+                showCustomModal("Failed to update key validity: " + error.message);
+            }
+        };
+
+        /**
+         * Revokes (deactivates) an existing key.
+         * @param {string} keyId - The ID of the key to revoke.
+         * @param {string} keyName - The name of the key (for display in prompts).
+         */
+        window.revokeKey = async function(keyId, keyName) {
+            const confirmed = await showCustomModal(`Are you sure you want to revoke key "${keyName}"? This will deactivate it immediately.`, true);
+            if (!confirmed) return;
+
+            try {
+                await update(ref(db, `licenseKeys/${keyId}`), {
+                    isActive: false,
+                    expiresAt: serverTimestamp() // Set expiry to now when revoked
+                });
+                showCustomModal('Key revoked successfully!');
+            } catch (error) {
+                console.error("Error revoking key:", error);
+                showCustomModal("Failed to revoke key: " + error.message);
+            }
+        };
+
+        /**
+         * Activates an inactive/revoked key.
+         * @param {string} keyId - The ID of the key to activate.
+         * @param {string} keyName - The name of the key (for display in prompts).
+         */
+        window.activateKey = async function(keyId, keyName) {
+            const confirmed = await showCustomModal(`Are you sure you want to activate key "${keyName}"? You will need to set a new validity period.`, true);
+            if (!confirmed) return;
+
+            const newValidityAmountStr = await showInputModal(`Enter NEW validity amount for key "${keyName}" (e.g., 7):`, 'number', 'e.g., 7');
+            if (newValidityAmountStr === null || newValidityAmountStr.trim() === '') {
+                showCustomModal('Operation cancelled or invalid input.');
+                return;
+            }
+            const newValidityAmount = parseInt(newValidityAmountStr);
+
+            const newValidityUnitStr = await showInputModal(`Enter NEW validity unit (minutes, hours, days, months, never) for key "${keyName}":`, 'text', 'minutes, hours, days, months, never');
+            if (newValidityUnitStr === null || newValidityUnitStr.trim() === '') {
+                showCustomModal('Operation cancelled or invalid input.');
+                return;
+            }
+            const newValidityUnit = newValidityUnitStr.toLowerCase();
+            const validUnits = ['minutes', 'hours', 'days', 'months', 'never'];
+            if (!validUnits.includes(newValidityUnit)) {
+                showCustomModal('Invalid validity unit. Please choose from: minutes, hours, days, months, never.');
+                return;
+            }
+
+            if (newValidityUnit !== 'never' && (isNaN(newValidityAmount) || newValidityAmount <= 0)) {
+                showCustomModal('Invalid validity amount. Please enter a positive number, or choose "never".');
+                return;
+            }
+
+            let newExpiresAtTimestamp;
+            if (newValidityUnit === 'never') {
+                newExpiresAtTimestamp = 'never';
+            } else {
+                const now = new Date();
+                let expiryTime = new Date(now);
+
+                switch (newValidityUnit) {
+                    case 'minutes': expiryTime.setMinutes(expiryTime.getMinutes() + newValidityAmount); break;
+                    case 'hours': expiryTime.setHours(expiryTime.getHours() + newValidityAmount); break;
+                    case 'days': expiryTime.setDate(expiryTime.getDate() + newValidityAmount); break;
+                    case 'months': expiryTime.setMonth(expiryTime.getMonth() + newValidityAmount); break;
+                }
+                newExpiresAtTimestamp = expiryTime.getTime();
+            }
+
+            try {
+                await update(ref(db, `licenseKeys/${keyId}`), {
+                    isActive: true,
+                    expiresAt: newExpiresAtTimestamp,
+                    deviceId: null
+                });
+                showCustomModal(`Key "${keyName}" activated successfully with new validity!`);
+            } catch (error) {
+                console.error("Error activating key:", error);
+                showCustomModal("Failed to activate key: " + error.message);
+            }
+        };
+
+        /**
+         * Deletes a specific key from the database.
+         * @param {string} keyId - The ID of the key to delete.
+         * @param {string} keyName - The name of the key (for display in prompts).
+         */
+        window.deleteKey = async function(keyId, keyName) {
+            const confirmed = await showCustomModal(`Are you sure you want to delete key "${keyName}"? This action cannot be undone.`, true);
+            if (!confirmed) return;
+
+            try {
+                await remove(ref(db, `licenseKeys/${keyId}`));
+                showCustomModal('Key deleted successfully!');
+            } catch (error) {
+                console.error("Error deleting key:", error);
+                showCustomModal("Failed to delete key: " + error.message);
+            }
+        };
+
+        /**
+         * Deletes all keys from the database.
+         */
+        window.deleteAllKeys = async function() {
+            const confirmed = await showCustomModal("Are you absolutely sure you want to delete ALL keys? This action cannot be undone.", true);
+            if (!confirmed) return;
+
+            try {
+                await remove(keysRef);
+                showCustomModal('All keys deleted successfully!');
+            } catch (error) {
+                console.error("Error deleting all keys:", error);
+                showCustomModal("Failed to delete all keys: " + error.message);
+            }
+        };
+
+        // Event listeners for validity unit toggle
+        document.getElementById('validityUnitToggle').addEventListener('click', function() {
+            const optionsDiv = document.getElementById('validityUnitOptions');
+            optionsDiv.classList.toggle('hidden');
+        });
+
+        document.getElementById('validityUnitOptions').addEventListener('click', function(event) {
+            if (event.target.tagName === 'BUTTON') {
+                currentValidityUnit = event.target.dataset.unit;
+                document.getElementById('validityUnitToggle').innerHTML = `${event.target.textContent} <i class="fas fa-caret-down ml-2"></i>`;
+                document.getElementById('validityUnitOptions').classList.add('hidden');
+                if (currentValidityUnit === 'never') {
+                    document.getElementById('keyValidityAmount').value = '';
+                    document.getElementById('keyValidityAmount').setAttribute('disabled', 'true');
+                } else {
+                    document.getElementById('keyValidityAmount').removeAttribute('disabled');
+                    if (document.getElementById('keyValidityAmount').value === '') {
+                        document.getElementById('keyValidityAmount').value = '1';
+                    }
+                }
+            }
+        });
+
+        // Close validity unit options when clicking outside
+        document.addEventListener('click', function(event) {
+            const toggleButton = document.getElementById('validityUnitToggle');
+            const optionsDiv = document.getElementById('validityUnitOptions');
+            if (!toggleButton.contains(event.target) && !optionsDiv.contains(event.target)) {
+                optionsDiv.classList.add('hidden');
+            }
+        });
+
+        // Initialize display for validity unit on load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('validityUnitToggle').innerHTML = `Days <i class="fas fa-caret-down ml-2"></i>`;
+        });
+    </script>
+</body>
+</html>
